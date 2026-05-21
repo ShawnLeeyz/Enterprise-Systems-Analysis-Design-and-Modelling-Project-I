@@ -93,7 +93,7 @@ namespace OrderAndDeliverySystem.Data.Repositories
             command.ExecuteNonQuery();
         }
 
-        // This method only update status of task, when the shift manager is monitoring the progress and want to update the status of the task
+        // This method only update status of task, when the store operation staff updates the status of the task to "In Progress" or "Completed"
         public void UpdateTaskStatus(int taskId, string status)
         {
             using SqliteCommand command = connection.CreateCommand();
