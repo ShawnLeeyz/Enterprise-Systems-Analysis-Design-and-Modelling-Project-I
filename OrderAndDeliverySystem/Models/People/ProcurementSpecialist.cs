@@ -1,8 +1,4 @@
-using System.Collections.Generic;
-using OrderAndDeliverySystem.Models.Products;
-using OrderAndDeliverySystem.Models.SupplyChain;
 using OrderAndDeliverySystem.Models.Reports;
-using OrderAndDeliverySystem.Services;
 
 namespace OrderAndDeliverySystem.Models.People
 {
@@ -16,29 +12,15 @@ namespace OrderAndDeliverySystem.Models.People
             assignedStoreLocations = new List<int>();
         }
 
-        public List<int> GetAssignedStoreLocations()
-        {
-            return assignedStoreLocations;
-        }
-
-        public void CreatePurchaseOrder(Supplier supplier, Product product, int quantity)
-        {
-
-        }
-
+        public void ViewProductInventory() { }
+        public void ViewSupplierData() { }
         public ProcurementReport GenerateReport()
         {
             return null;
         }
-
-        public void ViewProductInventory()
+        public List<int> GetAssignedStoreLocations()
         {
-
-        }
-
-        public void ViewSupplierData()
-        {
-
+            return assignedStoreLocations;
         }
     }
 }

@@ -37,12 +37,11 @@
             txtCurrentStockSummary = new TextBox();
             lblStoreLocations = new Label();
             txtStoreLocations = new TextBox();
-            lblReportPeriod = new Label();
-            txtReportPeriod = new TextBox();
             btnGenerateReport = new Button();
-            btnClear = new Button();
             lblOutput = new Label();
             rtbOutput = new RichTextBox();
+            cbRankedProducts = new CheckBox();
+            cbRestockFrequency = new CheckBox();
             SuspendLayout();
             // 
             // label1
@@ -51,7 +50,7 @@
             label1.Font = new Font("Segoe UI", 16F);
             label1.Location = new Point(12, 9);
             label1.Name = "label1";
-            label1.Size = new Size(63, 30);
+            label1.Size = new Size(208, 30);
             label1.TabIndex = 0;
             label1.Text = "Inventory Controller";
             // 
@@ -59,15 +58,15 @@
             // 
             lblRankedProducts.AutoSize = true;
             lblRankedProducts.Font = new Font("Segoe UI", 10F);
-            lblRankedProducts.Location = new Point(12, 60);
+            lblRankedProducts.Location = new Point(12, 140);
             lblRankedProducts.Name = "lblRankedProducts";
-            lblRankedProducts.Size = new Size(63, 21);
+            lblRankedProducts.Size = new Size(115, 19);
             lblRankedProducts.TabIndex = 1;
             lblRankedProducts.Text = "Ranked Products:";
             // 
             // txtRankedProducts
             // 
-            txtRankedProducts.Location = new Point(200, 58);
+            txtRankedProducts.Location = new Point(200, 140);
             txtRankedProducts.Name = "txtRankedProducts";
             txtRankedProducts.Size = new Size(440, 23);
             txtRankedProducts.TabIndex = 2;
@@ -76,15 +75,15 @@
             // 
             lblRestockFrequency.AutoSize = true;
             lblRestockFrequency.Font = new Font("Segoe UI", 10F);
-            lblRestockFrequency.Location = new Point(12, 100);
+            lblRestockFrequency.Location = new Point(12, 179);
             lblRestockFrequency.Name = "lblRestockFrequency";
-            lblRestockFrequency.Size = new Size(63, 21);
+            lblRestockFrequency.Size = new Size(126, 19);
             lblRestockFrequency.TabIndex = 3;
             lblRestockFrequency.Text = "Restock Frequency:";
             // 
             // txtRestockFrequency
             // 
-            txtRestockFrequency.Location = new Point(200, 98);
+            txtRestockFrequency.Location = new Point(200, 179);
             txtRestockFrequency.Name = "txtRestockFrequency";
             txtRestockFrequency.Size = new Size(440, 23);
             txtRestockFrequency.TabIndex = 4;
@@ -93,15 +92,15 @@
             // 
             lblCurrentStockSummary.AutoSize = true;
             lblCurrentStockSummary.Font = new Font("Segoe UI", 10F);
-            lblCurrentStockSummary.Location = new Point(12, 140);
+            lblCurrentStockSummary.Location = new Point(12, 62);
             lblCurrentStockSummary.Name = "lblCurrentStockSummary";
-            lblCurrentStockSummary.Size = new Size(63, 21);
+            lblCurrentStockSummary.Size = new Size(158, 19);
             lblCurrentStockSummary.TabIndex = 5;
             lblCurrentStockSummary.Text = "Current Stock Summary:";
             // 
             // txtCurrentStockSummary
             // 
-            txtCurrentStockSummary.Location = new Point(200, 138);
+            txtCurrentStockSummary.Location = new Point(200, 62);
             txtCurrentStockSummary.Name = "txtCurrentStockSummary";
             txtCurrentStockSummary.Size = new Size(440, 23);
             txtCurrentStockSummary.TabIndex = 6;
@@ -110,40 +109,23 @@
             // 
             lblStoreLocations.AutoSize = true;
             lblStoreLocations.Font = new Font("Segoe UI", 10F);
-            lblStoreLocations.Location = new Point(12, 180);
+            lblStoreLocations.Location = new Point(12, 103);
             lblStoreLocations.Name = "lblStoreLocations";
-            lblStoreLocations.Size = new Size(63, 21);
+            lblStoreLocations.Size = new Size(106, 19);
             lblStoreLocations.TabIndex = 7;
             lblStoreLocations.Text = "Store Locations:";
             // 
             // txtStoreLocations
             // 
-            txtStoreLocations.Location = new Point(200, 178);
+            txtStoreLocations.Location = new Point(200, 99);
             txtStoreLocations.Name = "txtStoreLocations";
             txtStoreLocations.Size = new Size(440, 23);
             txtStoreLocations.TabIndex = 8;
             // 
-            // lblReportPeriod
-            // 
-            lblReportPeriod.AutoSize = true;
-            lblReportPeriod.Font = new Font("Segoe UI", 10F);
-            lblReportPeriod.Location = new Point(12, 220);
-            lblReportPeriod.Name = "lblReportPeriod";
-            lblReportPeriod.Size = new Size(63, 21);
-            lblReportPeriod.TabIndex = 9;
-            lblReportPeriod.Text = "Report Period:";
-            // 
-            // txtReportPeriod
-            // 
-            txtReportPeriod.Location = new Point(200, 218);
-            txtReportPeriod.Name = "txtReportPeriod";
-            txtReportPeriod.Size = new Size(440, 23);
-            txtReportPeriod.TabIndex = 10;
-            // 
             // btnGenerateReport
             // 
             btnGenerateReport.BackColor = SystemColors.ActiveBorder;
-            btnGenerateReport.Location = new Point(12, 260);
+            btnGenerateReport.Location = new Point(622, 234);
             btnGenerateReport.Name = "btnGenerateReport";
             btnGenerateReport.Size = new Size(150, 34);
             btnGenerateReport.TabIndex = 11;
@@ -151,48 +133,57 @@
             btnGenerateReport.UseVisualStyleBackColor = false;
             btnGenerateReport.Click += btnGenerateReport_Click;
             // 
-            // btnClear
-            // 
-            btnClear.BackColor = SystemColors.ActiveBorder;
-            btnClear.Location = new Point(172, 260);
-            btnClear.Name = "btnClear";
-            btnClear.Size = new Size(95, 34);
-            btnClear.TabIndex = 12;
-            btnClear.Text = "Clear";
-            btnClear.UseVisualStyleBackColor = false;
-            btnClear.Click += btnClear_Click;
-            // 
             // lblOutput
             // 
             lblOutput.AutoSize = true;
             lblOutput.Font = new Font("Segoe UI", 10F);
-            lblOutput.Location = new Point(12, 310);
+            lblOutput.Location = new Point(12, 234);
             lblOutput.Name = "lblOutput";
-            lblOutput.Size = new Size(63, 21);
+            lblOutput.Size = new Size(170, 19);
             lblOutput.TabIndex = 13;
             lblOutput.Text = "Generated Report Output:";
             // 
             // rtbOutput
             // 
-            rtbOutput.Location = new Point(12, 335);
-            rtbOutput.Name = "rtbOutput";
-            rtbOutput.Size = new Size(760, 100);
-            rtbOutput.TabIndex = 14;
-            rtbOutput.ReadOnly = true;
-            rtbOutput.Font = new Font("Consolas", 10F);
             rtbOutput.BackColor = SystemColors.ControlLight;
+            rtbOutput.Font = new Font("Consolas", 10F);
+            rtbOutput.Location = new Point(12, 274);
+            rtbOutput.Name = "rtbOutput";
+            rtbOutput.ReadOnly = true;
+            rtbOutput.Size = new Size(760, 161);
+            rtbOutput.TabIndex = 14;
+            rtbOutput.Text = "";
+            // 
+            // cbRankedProducts
+            // 
+            cbRankedProducts.AutoSize = true;
+            cbRankedProducts.Location = new Point(653, 143);
+            cbRankedProducts.Name = "cbRankedProducts";
+            cbRankedProducts.Size = new Size(65, 19);
+            cbRankedProducts.TabIndex = 15;
+            cbRankedProducts.Text = "Include";
+            cbRankedProducts.UseVisualStyleBackColor = true;
+            // 
+            // cbRestockFrequency
+            // 
+            cbRestockFrequency.AutoSize = true;
+            cbRestockFrequency.Location = new Point(653, 183);
+            cbRestockFrequency.Name = "cbRestockFrequency";
+            cbRestockFrequency.Size = new Size(65, 19);
+            cbRestockFrequency.TabIndex = 16;
+            cbRestockFrequency.Text = "Include";
+            cbRestockFrequency.UseVisualStyleBackColor = true;
             // 
             // InventoryControllerForm
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(800, 450);
+            Controls.Add(cbRestockFrequency);
+            Controls.Add(cbRankedProducts);
             Controls.Add(rtbOutput);
             Controls.Add(lblOutput);
-            Controls.Add(btnClear);
             Controls.Add(btnGenerateReport);
-            Controls.Add(txtReportPeriod);
-            Controls.Add(lblReportPeriod);
             Controls.Add(txtStoreLocations);
             Controls.Add(lblStoreLocations);
             Controls.Add(txtCurrentStockSummary);
@@ -219,11 +210,10 @@
         private TextBox txtCurrentStockSummary;
         private Label lblStoreLocations;
         private TextBox txtStoreLocations;
-        private Label lblReportPeriod;
-        private TextBox txtReportPeriod;
         private Button btnGenerateReport;
-        private Button btnClear;
         private Label lblOutput;
         private RichTextBox rtbOutput;
+        private CheckBox cbRankedProducts;
+        private CheckBox cbRestockFrequency;
     }
 }

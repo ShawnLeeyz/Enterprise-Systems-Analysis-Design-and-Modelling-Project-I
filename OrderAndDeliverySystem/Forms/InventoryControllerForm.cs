@@ -3,6 +3,7 @@ using System.Windows.Forms;
 using OrderAndDeliverySystem.Services;
 using OrderAndDeliverySystem.Models.People;
 using OrderAndDeliverySystem.Models.Reports;
+using System.Runtime.CompilerServices;
 
 namespace OrderAndDeliverySystem.Forms
 {
@@ -26,31 +27,20 @@ namespace OrderAndDeliverySystem.Forms
             InventoryReport inventoryReport = (InventoryReport)report;
 
             // Get input from fields and set to report
-            inventoryReport.RankedProducts      = txtRankedProducts.Text.Trim();
-            inventoryReport.RestockFrequency    = txtRestockFrequency.Text.Trim();
             inventoryReport.CurrentStockSummary = txtCurrentStockSummary.Text.Trim();
-            inventoryReport.StoreLocations      = txtStoreLocations.Text.Trim();
-            inventoryReport.ReportPeriod        = txtReportPeriod.Text.Trim();
+            inventoryReport.StoreLocations = txtStoreLocations.Text.Trim();
+
+            // Apply the decorators
+            Report decoratedReport = reportService.DecorateInventoryReport(inventoryReport, cbRankedProducts.Checked, txtRankedProducts.Text.Trim(), 
+                cbRestockFrequency.Checked, txtRestockFrequency.Text.Trim()); 
+            
 
             // Generate and display the report
-            inventoryReport.ReportData = inventoryReport.Generate();
-            rtbOutput.Clear();
-            rtbOutput.AppendText($"[Factory Method Pattern]\r\n");
             rtbOutput.AppendText($"Creator Used : InventoryReportCreator\r\n");
             rtbOutput.AppendText($"Generated At : {DateTime.Now:dd MMM yyyy HH:mm:ss}\r\n");
             rtbOutput.AppendText($"─────────────────────────────────────────\r\n");
-            rtbOutput.AppendText(inventoryReport.ReportData);
-        }
-
-        // Clear button - clears all input fields and output
-        private void btnClear_Click(object sender, EventArgs e)
-        {
-            txtRankedProducts.Clear();
-            txtRestockFrequency.Clear();
-            txtCurrentStockSummary.Clear();
-            txtStoreLocations.Clear();
-            txtReportPeriod.Clear();
-            rtbOutput.Clear();
-        }
+            rtbOutput.AppendText(decoratedReport.Generate());
+            rtbOutput.AppendText("\n\n");
+        }   
     }
-}
+}   

@@ -27,25 +27,19 @@ namespace OrderAndDeliverySystem.Forms
 
             // Get input from fields and set to report
             procurementReport.StockLevels = txtStockLevels.Text.Trim();
-            procurementReport.DemandTrends = txtDemandTrends.Text.Trim();
-            procurementReport.OutstandingPOs = txtOutstandingPOs.Text.Trim();
+
+            // Apply the decorators
+            Report decoratedReport = reportService.DecorateProcurementReport(procurementReport, cbDemandTrends.Checked, txtDemandTrends.Text.Trim(),
+                cbOutstandingPOs.Checked, txtOutstandingPOs.Text.Trim());
+
 
             // Generate and display the report
-            procurementReport.ReportData = procurementReport.Generate();
-            rtbOutput.Clear();
-            rtbOutput.AppendText($"Creator Used : ProcurementReportCreator\r\n");
+            rtbOutput.AppendText($"Creator Used : InventoryReportCreator\r\n");
             rtbOutput.AppendText($"Generated At : {DateTime.Now:dd MMM yyyy HH:mm:ss}\r\n");
             rtbOutput.AppendText($"─────────────────────────────────────────\r\n");
-            rtbOutput.AppendText(procurementReport.ReportData);
+            rtbOutput.AppendText(decoratedReport.Generate());
+            rtbOutput.AppendText("\n\n");
         }
 
-        // Clear all inputs from textfields
-        private void btnClear_Click(object sender, EventArgs e)
-        {
-            txtStockLevels.Clear();
-            txtDemandTrends.Clear();
-            txtOutstandingPOs.Clear();
-            rtbOutput.Clear();
-        }
     }
 }

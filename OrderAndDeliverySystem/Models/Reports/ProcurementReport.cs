@@ -1,7 +1,6 @@
 using System;
 using System.Collections.Generic;
 using OrderAndDeliverySystem.Models.People;
-using OrderAndDeliverySystem.Models.SupplyChain;
 
 namespace OrderAndDeliverySystem.Models.Reports
 {
@@ -9,19 +8,15 @@ namespace OrderAndDeliverySystem.Models.Reports
     public class ProcurementReport : Report
     {
         private string stockLevels;
-        private string demandTrends;
-        private string outstandingPOs;
 
         // Default constructor for the ProcurementReportCreator class, since in factory method,
         // the createReport method needs to have no parameters could its the base template method for initalizing the reports
         public ProcurementReport() : base(){}
 
-        public ProcurementReport(int reportID, Staff generatedBy, string title, string reportData, string stockLevels, string demandTrends, string outstandingPOs)
-            : base(reportID, generatedBy, title, reportData)
+        public ProcurementReport(int reportID, Staff generatedBy, string title, string stockLevels)
+            : base(reportID, generatedBy, title, string.Empty)
         {
             this.stockLevels = stockLevels;
-            this.demandTrends = demandTrends;
-            this.outstandingPOs = outstandingPOs;
         }
 
         public string StockLevels
@@ -29,24 +24,11 @@ namespace OrderAndDeliverySystem.Models.Reports
             get { return stockLevels; }
             set { stockLevels = value; }
         }   
-        public string DemandTrends
-        {
-            get { return demandTrends; }
-            set { demandTrends = value; }
-        }
 
-        public string OutstandingPOs
-        {
-            get { return outstandingPOs; }
-            set { outstandingPOs = value; }
-        }
-
-        // The Generate method compiles the procurement report data into a formatted string
+        // The Generate method compiles the procurement report data into a formatted string, this is the base component
         public override string Generate()
         {
-            return "Stock Levels: " + StockLevels + "\n" +
-                   "Demand Trends: " + DemandTrends + "\n" +
-                   "Outstanding POs: " + OutstandingPOs;
+            return "Stock Levels: " + stockLevels;
         }
     }
 }

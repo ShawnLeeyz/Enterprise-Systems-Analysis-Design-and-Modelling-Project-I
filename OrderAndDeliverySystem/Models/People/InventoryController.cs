@@ -1,7 +1,4 @@
-using System.Collections.Generic;
-using OrderAndDeliverySystem.Models.SupplyChain;
 using OrderAndDeliverySystem.Models.Reports;
-using OrderAndDeliverySystem.Services;
 
 namespace OrderAndDeliverySystem.Models.People
 {
@@ -19,16 +16,8 @@ namespace OrderAndDeliverySystem.Models.People
             return assignedStoreLocations;
         }
 
-        public void ViewProductInventory()
-        {
-
-        }
-
-        public void ConfirmIncomingStock(PurchaseOrder purchaseOrder)
-        {
-
-        }
-
+        public void ViewProductInventory() { }
+        public void ConfirmIncomingStock() { }
         public InventoryReport GenerateReport()
         {
             return null;
