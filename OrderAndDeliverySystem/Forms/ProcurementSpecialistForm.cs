@@ -22,7 +22,7 @@ namespace OrderAndDeliverySystem.Forms
         private void btnGenerateReport_Click(object sender, EventArgs e)
         {
             // Factory Method Pattern, ReportService delegates to ProcurementReportCreator
-            Report report = reportService.GenerateProcurementReport();
+            Report report = reportService.GenerateReport("Procurement");
             ProcurementReport procurementReport = (ProcurementReport)report;
 
             // Get input from fields and set to report

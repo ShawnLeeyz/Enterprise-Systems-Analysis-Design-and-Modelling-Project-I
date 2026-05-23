@@ -23,7 +23,7 @@ namespace OrderAndDeliverySystem.Forms
         private void btnGenerateReport_Click(object sender, EventArgs e)
         {
             // Factory Method Pattern - ReportService delegates to InventoryReportCreator
-            Report report = reportService.GenerateInventoryReport();
+            Report report = reportService.GenerateReport("Inventory");
             InventoryReport inventoryReport = (InventoryReport)report;
 
             // Get input from fields and set to report

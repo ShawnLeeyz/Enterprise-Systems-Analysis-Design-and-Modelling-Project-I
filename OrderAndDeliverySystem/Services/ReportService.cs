@@ -6,18 +6,24 @@ namespace OrderAndDeliverySystem.Services
     // containing the business logic for generating reports
     public class ReportService
     {
-        // Generates an InventoryReport using the Factory Method pattern
-        public Report GenerateInventoryReport()
+        // This method is the cilent where it pass the appropriate concrete creators to the creator 
+        public Report GenerateReport(string reportType)
         {
-            ReportCreator creator = new InventoryReportCreator();
-            return creator.CreateReport();
-        }
+            ReportCreator creator;
 
-        // Generates a ProcurementReport using the Factory Method pattern
-        public Report GenerateProcurementReport()
-        {
-            ReportCreator creator = new ProcurementReportCreator();
-            return creator.CreateReport();
+            if (reportType == "Inventory")
+            {
+                creator = new InventoryReportCreator();
+            }
+            else if (reportType == "Procurement")
+            {
+                creator = new ProcurementReportCreator();
+            }
+            else
+            {   
+                throw new ArgumentException("Invalid report type");
+            }
+            return creator.BuildReport();
         }
 
         // Decorator method for Procurement Report which implements a concrete decorator to the procurement report

@@ -40,6 +40,7 @@ namespace OrderAndDeliverySystem.Models.Reports
             return "Current Stock Summary: " + currentStockSummary + "\n" +
                 "Store Locations: " + storeLocations;
         }
+        
 
     }
 }

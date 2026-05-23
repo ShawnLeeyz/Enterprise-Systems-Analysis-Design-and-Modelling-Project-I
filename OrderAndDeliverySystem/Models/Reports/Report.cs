@@ -25,6 +25,8 @@ namespace OrderAndDeliverySystem.Models.Reports
             this.reportData   = reportData;
 
         }
+        public abstract string Generate();
+
         public int ReportID
         {
             get { return reportID; }
@@ -53,7 +55,5 @@ namespace OrderAndDeliverySystem.Models.Reports
             get { return reportData; }
             set { reportData = value; }
         }
-
-        public abstract string Generate();
     }
 }
